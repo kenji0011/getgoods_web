@@ -1,0 +1,602 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: #5b16e5;
+  color: white;
+  padding: 10px;
+}
+
+/* Navbar */
+.navbar {
+  width: 100%;
+  background-color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  color: #5b16e5;
+  border-bottom: 1px solid #eee;
+}
+
+.navbar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 20px;
+  background-color: #5b16e5; /* Darker shade for the top bar */
+  color: white;
+}
+
+.navbar-links a,
+.navbar-right a {
+  color: white;
+  margin-right: 15px;
+  font-size: 12px;
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+}
+
+.navbar-links a:hover,
+.navbar-right a:hover {
+  text-decoration: underline;
+}
+
+.navbar-bottom {
+  display: flex; /* Use flexbox for layout */
+  justify-content: space-between; /* Space items evenly */
+  align-items: center; /* Center items vertically */
+  padding: 15px 20px; /* Padding for the navbar */
+  border-top: 1px solid #ddd; /* Optional: top border for separation */
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #5b16e5;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.logo-img {
+  width: 50px;
+  margin-right: 10px;
+}
+
+/* Search Container */
+.search-container {
+  display: flex; /* Use flexbox for layout */
+  align-items: center; /* Center items vertically */
+  flex-grow: 1; /* Allow it to grow */
+  max-width: 600px; /* Optional: limit the width */
+  margin: 0 20px; /* Optional: margin for spacing */
+}
+
+/* Wrapper for search bar and button */
+.search-bar-wrapper {
+  display: flex;
+  align-items: center; /* Center items vertically */
+  flex-grow: 1; /* Allow it to grow */
+  max-width: 600px; /* Optional: limit the width */
+  position: relative; /* Position relative for absolute elements */
+}
+
+/* Search Bar Styling */
+.search-bar {
+  width: 100%; /* Full width for the search bar */
+  padding: 10px; /* Padding for the search bar */
+  border-radius: 5px 0 0 5px; /* Rounded corners on left */
+  border: 1px solid #ddd; /* Border for visibility */
+}
+
+.clear-search {
+  background: none; /* No background */
+  border: none; /* No border */
+  color: #aaa; /* Color for the "X" */
+  font-size: 20px; /* Size for the "X" */
+  cursor: pointer; /* Pointer cursor on hover */
+  position: absolute; /* Position it absolutely */
+  right: 40px; /* Position it inside the search bar */
+  top: 50%; /* Center it vertically */
+  transform: translateY(-50%); /* Adjust for vertical centering */
+  display: none; /* Initially hidden */
+}
+
+.clear-search:hover {
+  color: #5b16e5; /* Change color on hover */
+}
+
+/* Search Button Styling */
+.search-button {
+  background-color: #5b16e5; /* Button color */
+  border: none; /* No border */
+  padding: 10px; /* Padding for the button */
+  cursor: pointer; /* Pointer cursor on hover */
+  border-radius: 0 5px 5px 0; /* Rounded corners on right */
+  color: white; /* Text color */
+}
+
+.search-button:hover {
+  background-color: #4a12c8;
+}
+
+/* Icon Container */
+.icon-container {
+  display: flex;
+  align-items: center;
+}
+
+.icon-container a {
+  color: #5b16e5;
+  font-size: 20px;
+  text-decoration: none;
+  position: relative;
+}
+
+.cart-count {
+  background-color: #5b16e5;
+  color: white;
+  font-size: 12px;
+  border-radius: 50%;
+  padding: 2px 6px;
+  position: absolute;
+  top: -8px;
+  right: -10px;
+}
+
+/* Dropdown Styling */
+.dropdown {
+  position: relative;
+  display: inline-block;
+  z-index: 10; /* Ensure dropdown stays above other elements */
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%; /* Ensure dropdown appears just below the trigger */
+  right: 0;
+  background-color: #f1f1f1;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 9999; /* Force dropdown above any elements */
+  color: #333;
+  overflow: visible; /* Prevent dropdown from being cut off */
+}
+
+.dropdown-content a {
+  font-size: 14px;
+  color: #333;
+  padding: 10px 15px;
+  text-decoration: none;
+  display: block;
+  background-color: white;
+  white-space: nowrap; /* Prevent text wrapping */
+}
+
+.dropdown-content a:hover {
+  background-color: #ddd;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 15% auto; /* 15% from the top and centered */
+  padding: 20px;
+  border: 1px solid #888;
+  width: 300px; /* Could be more or less, depending on screen size */
+  text-align: center;
+  border-radius: 10px; /* Rounded corners */
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#cart-container {
+  padding: 20px;
+}
+
+/* Header Styling */
+header {
+  background-color: #5b16e5; /* Background color */
+  color: white; /* Text color */
+  padding: 10px; /* Padding inside the header */
+  margin: 0 20px; /* Left and right margin */
+  width: 1200px; /* Set width to 1200 pixels */
+  height: 470px; /* Set height to 470 pixels */
+  display: flex; /* Flexbox for layout */
+  align-items: center; /* Center items vertically */
+  justify-content: space-between; /* Space between logo and other items */
+  margin-left: auto; /* Centering */
+  margin-right: auto; /* Centering */
+}
+
+/* Header Row */
+.product-header {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr 1fr; /* Keep the same column layout */
+  background-color: #f5f5f5;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  font-weight: bold;
+  color: #333;
+  text-align: center; /* Center header text */
+  position: relative;
+  width: 1200px; /* Set width to 1200 pixels */
+  height: 20px; /* Set height to 470 pixels */
+  margin: 0 auto; /* Centering */
+}
+
+.product-header .header-item:first-child {
+  display: flex;
+  align-items: flex-end; /* Align "Product" header to the bottom */
+  justify-content: left; /* Align text to the left */
+  padding-left: 10px; /* Add space for better alignment */
+  height: 20px; /* Optional height adjustment for alignment */
+}
+
+/* Product Card */
+.product-card {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr 1fr; /* Match the header layout */
+  align-items: center; /* Align items vertically */
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px 0; /* Increase padding to make card taller */
+  margin: 10px auto; /* Center horizontally and add vertical margin */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+  max-width: 1200px;
+  height: 100px;
+}
+
+.product-card:hover {
+  transform: scale(1.02); /* Slight hover effect */
+}
+
+/* Product Info Column */
+.product-info {
+  display: flex;
+  align-items: center; /* Center checkbox and image vertically */
+  gap: 10px; /* Space between checkbox and image */
+  padding-left: 10px; /* Optional padding for better alignment */
+}
+
+.product-checkbox {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.product-image-container {
+  display: flex;
+  justify-content: center; /* Center the image */
+  align-items: center;
+}
+
+.image-name-container {
+  display: flex; /* Use flexbox to align items */
+  align-items: center; /* Center items vertically */
+}
+
+.product-image {
+  width: 100px; /* Adjust image width */
+  height: 100px; /* Adjust image height */
+  border-radius: 4px; /* Optional: for rounded corners */
+  object-fit: cover; /* Ensures the image covers the area without distortion */
+  margin-right: 10px; /* Space between image and name */
+}
+
+.product-name-container {
+  display: flex;
+  flex-direction: column; /* Stack name and description vertically */
+}
+
+.product-name {
+  font-size: 16px; /* Adjust font size for product name */
+  font-weight: bold; /* Make the product name bold */
+}
+
+.product-description {
+  font-size: 14px; /* Adjust font size as needed */
+  color: #666; /* Optional: change color for description */
+  margin: 5px 0; /* Margin for spacing */
+  line-height: 1.5; /* Adjust line height for readability */
+  max-height: 50px; /* Limit height to avoid overlap */
+  overflow: hidden; /* Hide overflow */
+  text-overflow: ellipsis; /* Add ellipsis for overflow text */
+  display: -webkit-box; /* Use flexbox for multi-line support */
+  -webkit-box-orient: vertical; /* Set orientation to vertical */
+}
+
+/* Optional: Add a class for the first line to limit words */
+.product-description:first-line {
+  display: inline-block; /* Make the first line an inline block */
+  max-width: 100%; /* Ensure it takes full width */
+}
+
+.product-quantity {
+  display: flex; /* Use flexbox to align items in a row */
+  align-items: center; /* Center items vertically */
+}
+
+.quantity-btn {
+  background-color: #ffffff; /* Button background color */
+  color: #5b16e5; /* Button text color */
+  border: 1px solid #000000; /* Add a border with the same color as the text */
+
+  cursor: pointer; /* Pointer cursor on hover */
+  transition: background-color 0.3s ease, border-color 0.3s ease; /* Smooth transition for hover effects */
+  font-weight: bold;
+  font-size: 15px;
+  width: 20px;
+  height: 20px;
+}
+
+.quantity-btn:hover {
+  background-color: #5b16e5; /* Change background on hover */
+  color: #ffffff; /* Change text color to white */
+  border-color: #3a0eb0; /* Darken the border on hover */
+}
+
+.product-quantity input[type="text"] {
+  width: 10px; /* Updated width for the input */
+  text-align: center; /* Center the text */
+  border: 1px solid #ccc; /* Border for the input */
+  border-radius: 0; /* No border radius for rectangular shape */
+  outline: none; /* Remove outline */
+  margin: 0 5px; /* Add some space between buttons and input */
+  height: 30px; /* Increase height for better alignment */
+  font-size: 15px;
+}
+
+/* Hide spinner controls in number input */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none; /* Chrome, Safari, Edge */
+  margin: 0; /* Remove default margin */
+}
+
+/* Price Column */
+.product-price {
+  font-size: 15px; /* Adjust the font size as needed */
+  color: #5b16e5; /* Your desired color */
+  font-weight: bold; /* Make the price bold */
+  text-align: center;
+}
+
+/* Quantity Column */
+.product-quantity {
+  display: flex;
+  justify-content: center;
+}
+
+.quantity-input {
+  width: 50px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Actions Column */
+.product-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-danger {
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-danger:hover {
+  background-color: #e60000;
+}
+
+/* Empty Cart Message */
+.empty-cart-message {
+  margin-top: 300px; /* Adjust the value as needed */
+  text-align: center; /* Center the text */
+  font-size: 18px; /* Adjust font size as needed */
+  color: #999; /* Optional: Change text color */
+}
+
+/* Footer Section Styling */
+.footer-container {
+  background-color: #f9f9f9; /* Light background for the footer */
+  padding: 20px; /* Padding inside the footer */
+  border-top: 1px solid #ddd; /* Top border for separation */
+  text-align: center; /* Center the text */
+  position: fixed; /* Fix the footer at the bottom */
+  bottom: 0; /* Position it at the bottom of the viewport */
+  left: 0; /* Align to the left edge */
+  width: 100%; /* Make it span the full width of the screen */
+  height: 30px;
+  z-index: 999; /* Ensure it stays above content, but below the cart controls */
+}
+
+.checkout-btn {
+  background-color: #5b16e5; /* Button color */
+  color: white; /* Button text color */
+  padding: 10px 20px; /* Button padding */
+  border: none; /* Remove border */
+  border-radius: 5px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor on hover */
+  font-size: 16px; /* Font size */
+  transition: background-color 0.3s ease; /* Transition effect */
+}
+
+.checkout-btn:hover {
+  background-color: #4a12c8; /* Darker shade on hover */
+}
+
+.cart-controls {
+  position: fixed; /* Fix the position on the screen */
+  bottom: 0; /* Position it at the bottom */
+  left: 50%; /* Center horizontally */
+  transform: translateX(-50%); /* Adjust for centering */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 5px 5px 0 0; /* Round top corners */
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+  width: 100%; /* Span full width or set a specific width */
+  max-width: 1200px; /* Optional: limit the width */
+  z-index: 1000; /* Ensure it stays above other elements */
+}
+
+.left-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.left-controls input[type="checkbox"] {
+  margin-right: 5px;
+}
+
+.left-controls button {
+  background: none;
+  border: none;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.left-controls .move-to-likes-btn {
+  color: #e63946; /* Red color for emphasis */
+}
+
+.left-controls button:hover {
+  text-decoration: underline;
+}
+
+.right-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.right-controls .total-text {
+  font-size: 14px;
+  color: #666;
+}
+
+.right-controls .total-price {
+  font-size: 16px;
+  font-weight: bold;
+  color: #5b16e5; /* Red for the price */
+}
+
+.checkout-btn {
+  padding: 8px 15px;
+  background-color: #5b16e5; /* Red button */
+  border: none;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.checkout-btn:hover {
+  background-color: #7914d8; /* Darker red on hover */
+}
+
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1000; /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0, 0, 0); /* Fallback color */
+  background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 15% auto; /* 15% from the top and centered */
+  padding: 20px;
+  border: 1px solid #888;
+  width: 20%; /* Could be more or less, depending on screen size */
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  header,
+  .product-card,
+  .footer-container {
+    margin: 0 10px; /* Smaller margins for mobile devices */
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  header {
+    width: 100%; /* Use full width on smaller screens */
+    height: auto; /* Allow height to adjust automatically */
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .product-card-container {
+    width: 100%; /* Use full width on smaller screens */
+    padding: 0 20px; /* Add padding for mobile */
+  }
+}

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products - GetGoods</title>
+    <link rel="stylesheet" href="/static/buyerstyle.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=filter_alt"
+    />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <div class="navbar">
+      <div class="navbar-top">
+        <div class="navbar-links">
+          <a href="/seller-centre">Seller Centre</a>
+          <a href="/start-sell">Start Selling</a>
+          <a href="#">Download</a>
+          <a href="#">Follow us on</a>
+          <a href="https://www.facebook.com/justin.luzande.1" target="_blank"
+            ><i class="bx bxl-facebook"></i
+          ></a>
+          <a href="#"><i class="bx bxl-instagram"></i></a>
+        </div>
+        <div class="navbar-right">
+          <div class="dropdown">
+            <a href="#"><i class="bx bx-bell"></i> Notifications</a>
+            <div class="dropdown-content">
+              {% if notifications %}
+              <ul>
+                {% for notification in notifications %}
+                <li>{{ notification.message }}</li>
+                {% endfor %}
+              </ul>
+              {% else %}
+              <p>No new notifications</p>
+              {% endif %}
+            </div>
+          </div>
+          <div class="dropdown">
+            <a href="#"><i class="bx bx-user"></i> {{ user }}</a>
+            <div class="dropdown-content">
+              <a href="/my-account">My Account</a>
+              <a href="/my-purchases">My Purchases</a>
+              <a href="#" id="logout-btn">Logout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="navbar-bottom">
+        <a href="/home" class="logo">
+          <img
+            src="/static/images/GGs_logo_icon.png"
+            alt="Logo"
+            class="logo-img"
+          />GetGoods
+        </a>
+        <div class="search-container">
+          <div class="search-bar-wrapper">
+            <input
+              type="text"
+              id="search-bar"
+              class="search-bar"
+              placeholder="Search Products..."
+              oninput="toggleClearButton()"
+            />
+            <button
+              class="clear-search"
+              id="clear-search"
+              style="display: none"
+              onclick="clearSearch()"
+            >
+              &times;
+            </button>
+            <button class="search-button" id="search-button">
+              <i class="bx bx-search"></i>
+            </button>
+          </div>
+          <!-- Add this code within the .navbar-bottom div, right after the search button -->
+          <button class="filter-button" id="filter-button">
+            <span class="material-symbols-outlined">filter_alt</span>
+          </button>
+          <div class="dropdown" id="filter-dropdown" style="display: none">
+            <button class="dropbtn">Price Range</button>
+            <div class="dropdown-content">
+              <a href="#" onclick="filterByPrice('highest')"
+                >Highest to Lowest</a
+              >
+              <a href="#" onclick="filterByPrice('lowest')"
+                >Lowest to Highest</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="icon-container">
+          <a href="/cart">
+            <i class="bx bx-cart"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slideshow -->
+    <!-- Slideshow -->
+    <div class="slideshow-wrapper">
+      <div class="slideshow-container" id="slideshow1">
+        <div class="mySlides fade">
+          <img src="/static/images/slide1.png" style="width: 100%" />
+        </div>
+        <div class="mySlides fade">
+          <img src="/static/images/slide2.png" style="width: 100%" />
+        </div>
+        <div class="mySlides fade">
+          <img src="/static/images/slide3.png" style="width: 100%" />
+        </div>
+        <a class="prev" onclick="plusSlides(-1, 1)">&#10094;</a>
+        <a class="next" onclick="plusSlides(1, 1)">&#10095;</a>
+        <div class="dots-container">
+          <span class="dot" onclick="currentSlide(1, 1)"></span>
+          <span class="dot" onclick="currentSlide(2, 1)"></span>
+          <span class="dot" onclick="currentSlide(3, 1)"></span>
+        </div>
+      </div>
+
+      <div class="slideshow-container" id="slideshow2">
+        <div class="mySlides fade">
+          <img src="/static/images/slide4.png" style="width: 100%" />
+        </div>
+        <div class="mySlides fade">
+          <img src="/static/images/slide5.png" style="width: 100%" />
+        </div>
+        <div class="mySlides fade">
+          <img src="/static/images/slide6.png" style="width: 100%" />
+        </div>
+        <a class="prev" onclick="plusSlides(-1, 2)">&#10094;</a>
+        <a class="next" onclick="plusSlides(1, 2)">&#10095;</a>
+        <div class="dots-container">
+          <span class="dot" onclick="currentSlide(1, 2)"></span>
+          <span class="dot" onclick="currentSlide(2, 2)"></span>
+          <span class="dot" onclick="currentSlide(3, 2)"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categories Section -->
+    <div class="categories-section">
+      <h2>Shop by Category</h2>
+      <div class="categories-container">
+        <div class="category-card" onclick="filterProducts('gadgets')">
+          <h3>Gadgets</h3>
+          <img src="/static/images/gadget.png" alt="Gadgets" />
+        </div>
+        <div class="category-card" onclick="filterProducts('accessories')">
+          <h3>Accessories</h3>
+          <img src="/static/images/watch.png" alt="Accessories" />
+        </div>
+        <div class="category-card" onclick="filterProducts('mobile_phones')">
+          <h3>Mobile Phones</h3>
+          <img src="/static/images/phone.png" alt="Mobile Phones" />
+        </div>
+        <div class="category-card" onclick="filterProducts('laptops')">
+          <h3>Laptops</h3>
+          <img src="/static/images/laptop.png" alt="Laptops" />
+        </div>
+        <div
+          class="category-card"
+          onclick="filterProducts('home_entertainment')"
+        >
+          <h3>Home Entertainment</h3>
+          <img src="/static/images/tv.png" alt="Home Entertainment" />
+        </div>
+        <div class="category-card" onclick="filterProducts('groceries')">
+          <h3>Groceries</h3>
+          <img src="/static/images/groceries.png" alt="Groceries" />
+        </div>
+        <div class="category-card" onclick="filterProducts('audio')">
+          <h3>Audio</h3>
+          <img src="/static/images/audio.png" alt="Audio" />
+        </div>
+        <div class="category-card" onclick="filterProducts('gaming')">
+          <h3>Gaming</h3>
+          <img src="/static/images/gaming.png" alt="Gaming" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="product-grid">
+      {% if products %} {% for product in products %}
+      <div
+        class="product-card"
+        data-category="{{ product.category | lower }}"
+        style="display: block"
+        onclick="window.location.href='/product/{{ product.id }}'"
+      >
+        <img
+          src="{{ url_for('get_image', product_id=product.id) }}"
+          alt="{{ product.name }}"
+          class="product-image"
+        />
+        <div class="product-name">{{ product.name }}</div>
+        <div class="product-description">{{ product.description }}</div>
+        <div class="product-price">₱{{ product.price | currency_format }}</div>
+      </div>
+      {% endfor %} {% else %}
+      <p>No products available for your account.</p>
+      {% endif %}
+    </div>
+
+    <script>
+      function filterProducts(category) {
+        const productCards = document.querySelectorAll(".product-card");
+
+        productCards.forEach((card) => {
+          const productCategory = card.getAttribute("data-category");
+          if (productCategory === category || category === "all") {
+            card.style.display = "block"; // Show products matching the category
+          } else {
+            card.style.display = "none"; // Hide others
+          }
+        });
+      }
+    </script>
+
+    <div
+      id="notification"
+      style="display: none; position: fixed; z-index: 1000"
+    >
+      <span id="notification-message "></span>
+    </div>
+
+    <!-- Logout Modal -->
+    <div id="logoutModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <p>Are you sure you want to logout?</p>
+        <button class="btn" id="confirmLogout">Yes, Logout</button>
+        <button class="btn" id="cancelLogout">Cancel</button>
+      </div>
+    </div>
+
+    <script>
+      // Get the modal
+      var modal = document.getElementById("logoutModal");
+
+      // Get the button that opens the modal
+      var logoutBtn = document.getElementById("logout-btn");
+
+      // Get the <span> element that closes the modal
+      var span = document.getElementsByClassName("close")[0];
+
+      // Get the confirm button
+      var confirmBtn = document.getElementById("confirmLogout");
+
+      // Get the cancel button
+      var cancelBtn = document.getElementById("cancelLogout");
+
+      // When the user clicks on the logout button, open the modal
+      logoutBtn.onclick = function (event) {
+        event.preventDefault(); // Prevent the default link behavior
+        modal.style.display = "block"; // Show the modal
+      };
+
+      // When the user clicks on <span> (x), close the modal
+      span.onclick = function () {
+        modal.style.display = "none";
+      };
+
+      // When the user clicks on the confirm button, execute logout logic
+      confirmBtn.onclick = function () {
+        window.location.href = "/logout"; // Redirect to the Flask logout route
+        modal.style.display = "none"; // Close the modal
+      };
+
+      // When the user clicks on the cancel button, close the modal
+      cancelBtn.onclick = function () {
+        modal.style.display = "none"; // Close the modal
+      };
+
+      // When the user clicks anywhere outside of the modal, close it
+      window.onclick = function (event) {
+        if (event.target == modal) {
+          modal.style.display = "none";
+        }
+      };
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        // Clear any existing message and hide notification on page load
+        $("#notification-message").text("");
+        $("#notification").hide();
+
+        // Example AJAX call for adding to cart
+        $(".add-to-cart").click(function () {
+          var productId = $(this).data("product-id");
+
+          $.ajax({
+            url: "/add-to-cart",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify({ product_id: productId }),
+            success: function (response) {
+              $("#notification-message").text(
+                "Product added to cart successfully!"
+              );
+              var cartButton = $(".icon-container a[href='/cart']");
+              var offset = cartButton.offset();
+
+              $("#notification").css({
+                top: offset.top,
+                left: offset.left - $("#notification").outerWidth() - 10,
+              });
+
+              $("#notification").fadeIn().delay(3000).fadeOut();
+            },
+            error: function (xhr) {
+              $("#notification-message").text(
+                "Error adding product to cart: " + xhr.responseJSON.error
+              );
+              var cartButton = $(".icon-container a[href='/cart']");
+              var offset = cartButton.offset();
+
+              $("#notification").css({
+                top: offset.top,
+                left: offset.left - $("#notification").outerWidth() - 10,
+              });
+
+              $("#notification").fadeIn().delay(3000).fadeOut();
+            },
+          });
+        });
+      });
+
+      // Search functionality
+      document
+        .getElementById("search-button")
+        .addEventListener("click", function () {
+          const query = document
+            .getElementById("search-bar")
+            .value.toLowerCase();
+          searchProducts(query);
+        });
+
+      document
+        .getElementById("search-bar")
+        .addEventListener("keyup", function (event) {
+          if (event.key === "Enter") {
+            const query = document
+              .getElementById("search-bar")
+              .value.toLowerCase();
+            searchProducts(query);
+          }
+        });
+
+      function searchProducts(query) {
+        const productCards = document.querySelectorAll(".product-card");
+
+        productCards.forEach((card) => {
+          const productName = card
+            .querySelector(".product-name")
+            .textContent.toLowerCase();
+          const productDescription = card
+            .querySelector(".product-description")
+            .textContent.toLowerCase();
+
+          if (
+            productName.includes(query) ||
+            productDescription.includes(query)
+          ) {
+            card.style.display = "block"; // Show the card
+          } else {
+            card.style.display = "none"; // Hide the card
+          }
+        }); // Closing parenthesis for forEach
+      }
+
+      document
+        .getElementById("clear-search")
+        .addEventListener("click", function () {
+          document.getElementById("search-bar").value = ""; // Clear the input
+          searchProducts(""); // Show all products
+        });
+
+      function toggleClearButton() {
+        const searchBar = document.getElementById("search-bar");
+        const clearButton = document.getElementById("clear-search");
+
+        // Show the clear button if there is text in the search bar
+        if (searchBar.value) {
+          clearButton.style.display = "block"; // Show the clear button
+        } else {
+          clearButton.style.display = "none"; // Hide the clear button
+        }
+      }
+
+      function clearSearch() {
+        const searchBar = document.getElementById("search-bar");
+        searchBar.value = ""; // Clear the input
+        toggleClearButton(); // Update the clear button visibility
+        searchProducts(""); // Show all products again
+      }
+
+      // Attach the toggleClearButton function to the input event
+      document
+        .getElementById("search-bar")
+        .addEventListener("input", toggleClearButton);
+    </script>
+
+    <script>
+      document
+        .getElementById("filter-button")
+        .addEventListener("click", function () {
+          const dropdown = document.getElementById("filter-dropdown");
+          dropdown.style.display =
+            dropdown.style.display === "none" ? "block" : "none";
+        });
+
+      function filterByPrice(order) {
+        const productCards = document.querySelectorAll(".product-card");
+        const productsArray = Array.from(productCards);
+
+        // Sort products based on price
+        productsArray.sort((a, b) => {
+          const priceA = parseFloat(
+            a
+              .querySelector(".product-price")
+              .textContent.replace("₱", "")
+              .replace(/,/g, "")
+          );
+          const priceB = parseFloat(
+            b
+              .querySelector(".product-price")
+              .textContent.replace("₱", "")
+              .replace(/,/g, "")
+          );
+          return order === "highest" ? priceB - priceA : priceA - priceB;
+        });
+
+        // Append sorted products to the product grid
+        const productGrid = document.querySelector(".product-grid");
+        productGrid.innerHTML = ""; // Clear existing products
+        productsArray.forEach((card) => productGrid.appendChild(card)); // Add sorted products back to grid
+
+        // Hide the dropdown after selection
+        const dropdown = document.getElementById("filter-dropdown");
+        dropdown.style.display = "none"; // Hide the dropdown
+      }
+    </script>
+
+    <script src="/static/slideshow.js"></script>
+  </body>
+</html>

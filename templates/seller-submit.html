@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seller Registration</title>
+    <link rel="stylesheet" href="/static/seller-submit.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="logo">
+          <img src="/static/images/GGs_logo_icon.png" alt="GetGoods" />
+          <h1>Seller Registration</h1>
+        </div>
+        <div class="user-profile">
+          <img
+            src="/static/images/Bossing2.jpg"
+            alt="User Profile"
+            class="profile-img"
+          />
+        </div>
+      </header>
+
+      <div class="success-message">
+        <img
+          src="/static/images/check.png"
+          alt="Success"
+          class="checkmark-icon"
+          style="width: 120px; height: 120px"
+        />
+        <h2>Submitted Successfully</h2>
+        <p>
+          Thank you, {{ user }}! Your seller registration request has been
+          submitted.
+        </p>
+        <p>Please wait for your application approval.</p>
+        <a href="/home" class="action-btn">Go To Home</a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f7f7f7;
+}
+
+/* Navbar Styles */
+.navbar {
+  background-color: #ffffff; /* Navbar background color */
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Shadow for the navbar */
+  position: relative; /* Ensures the shadow is below the navbar */
+  z-index: 1; /* Ensures the navbar is above other elements */
+}
+
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  color: #5b16e5;
+}
+
+.navbar img {
+  width: 50px; /* Logo size */
+  margin-right: 10px;
+}
+
+.navbar h1 {
+  font-size: 24px; /* Title size */
+}
+
+/* Form Container Styles */
+.container {
+  width: 400px; /* Width of the form container */
+  height: 660px;
+  margin: 50px auto; /* Center the container */
+  background-color: white; /* Container background color */
+  padding: 20px; /* Padding inside the container */
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Shadow for depth */
+  position: relative; /* position relative for absolute positioning of button */
+}
+
+h2 {
+  text-align: center; /* Center the header */
+  margin-bottom: 20px; /* Space below the header */
+  color: #5b16e5;
+}
+
+.form-group {
+  margin-bottom: 15px; /* Space between form groups */
+}
+
+label {
+  display: block; /* Make labels block elements */
+  margin-bottom: 5px; /* Space below labels */
+}
+
+input[type="text"],
+input[type="email"],
+select,
+input[type="file"] {
+  width: 100%; /* Full width of inputs */
+  padding: 10px; /* Padding for inputs */
+  border: 1px solid #ccc; /* Border for inputs */
+  border-radius: 4px; /* Rounded corners */
+}
+
+.button-container {
+  position: absolute; /* Position absolute to place it at the bottom right */
+  bottom: 20px; /* Distance from the bottom */
+  right: 20px; /* Distance from the right */
+}
+
+button {
+  background-color: #5b16e5; /* Button background color */
+  color: white; /* Button text color */
+  padding: 10px 15px; /* Padding for button */
+  border: none; /* No border */
+  border-radius: 4px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor on hover */
+}
+
+button:hover {
+  background-color: #4a12c8; /* Darker shade on hover */
+}

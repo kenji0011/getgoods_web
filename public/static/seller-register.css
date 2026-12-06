@@ -1,0 +1,164 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+/* Reset and general styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f5f5f5;
+}
+
+/* Header styling */
+.header {
+  background-color: #fff;
+  padding: 20px;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h2 {
+  font-weight: bold;
+  font-size: 20px;
+  padding-top: 0.6rem;
+  margin-bottom: 10px;
+  color: #5b16e5;
+  margin-right: auto;
+  margin-left: 10px;
+}
+
+.header .container {
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header .logo {
+  width: 50px;
+  margin-left: -40px;
+}
+
+.nav-links {
+  display: flex;
+  list-style-type: none;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #555;
+  font-size: 16px;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-info .profile-image {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+/* Registration Section */
+.registration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+}
+
+.registration-container {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 50%;
+}
+
+.registration-container .illustration {
+  width: 300px;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.registration-container h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.registration-container p {
+  font-size: 16px;
+  color: #777;
+  margin-bottom: 30px;
+}
+
+.registration-container .registration-btn {
+  background-color: #5b16e5;
+  color: white;
+  padding: 15px 30px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.registration-container .registration-btn:hover {
+  background-color: #5b16e5;
+}
+
+/* Style the profile image */
+.profile-info {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.profile-image {
+  width: 40px; /* Adjust size of the profile image */
+  height: 40px;
+  border-radius: 50%;
+}
+
+/* Hide the dropdown content by default */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 50px; /* Adjust the vertical position of the dropdown */
+  right: 0; /* Align the dropdown to the right of the profile image */
+  background-color: white;
+  min-width: 100px;
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  border: 1px solid #ddd;
+}
+
+/* Style the logout link inside the dropdown */
+.dropdown-content a {
+  padding: 10px;
+  text-decoration: none;
+  display: block;
+  color: #333;
+}
+
+.dropdown-content a:hover {
+  background-color: #f1f1f1;
+}
+
+/* Show the dropdown on hover (if you want hover functionality instead of click) */
+
+.profile-info:hover .dropdown-content {
+  display: block;
+}

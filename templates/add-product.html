@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="/static/add-product.css" />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp"
+      rel="stylesheet"
+    />
+    <title>Add Product</title>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <aside>
+        <div class="top">
+          <div class="logo">
+            <a href="/home">
+              <img src="/static/images/GGs_logo_icon.png" alt="Logo" />
+            </a>
+
+            <h2>Get Goods</h2>
+          </div>
+          <div class="close" id="close-btn">
+            <span class="material-icons-sharp">close</span>
+          </div>
+        </div>
+        <div class="sidebar">
+          <a href="/dashboard">
+            <span class="material-icons-sharp">grid_view</span>
+            <h3>Dashboard</h3>
+          </a>
+          <a href="#">
+            <span class="material-icons-sharp">person</span>
+            <h3>Customers</h3>
+          </a>
+          <a href="#">
+            <span class="material-icons-sharp">receipt</span>
+            <h3>Orders</h3>
+          </a>
+          <a href="#">
+            <span class="material-icons-sharp">insights</span>
+            <h3>Analytics</h3>
+          </a>
+          <a href="#">
+            <span class="material-icons-sharp">mail</span>
+            <h3>Messages</h3>
+            <span class="message-count">69</span>
+          </a>
+          <!-- Highlighted "Products" link -->
+          <a href="/products">
+            <span class="material-icons-sharp">inventory</span>
+            <h3>Products</h3>
+          </a>
+          <a href="#">
+            <span class="material-icons-sharp">report</span>
+            <h3>Reports</h3>
+          </a>
+          <a href="#">
+            <span class="material-icons-sharp">settings</span>
+            <h3>Settings</h3>
+          </a>
+          <a href="#" class="active">
+            <span class="material-icons-sharp">add</span>
+            <h3>Add Product</h3>
+          </a>
+          <a href="/login">
+            <span class="material-icons-sharp">logout</span>
+            <h3>Log Out</h3>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="add-product">
+        <div class="form-wrapper">
+          <h2>Add New Product</h2>
+          <form
+            class="product-form"
+            action="/add-product"
+            method="POST"
+            enctype="multipart/form-data"
+          >
+            <div class="form-group">
+              <input
+                type="text"
+                id="product-name"
+                name="product_name"
+                placeholder="Product Name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <textarea
+                id="product-description"
+                name="product_description"
+                placeholder="Description"
+                required
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <input
+                type="text"
+                id="product-price"
+                name="product_price"
+                placeholder="Price - PHP"
+                step="0.01"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <select id="category" name="category" required>
+                <option value="" disabled selected>Select Category</option>
+                <option value="gadgets">Gadgets</option>
+                <option value="accessories">Accessories</option>
+                <option value="mobile_phones">Mobile Phones</option>
+                <option value="laptops">Laptops</option>
+                <option value="home_entertainment">Home Entertainment</option>
+                <option value="groceries">Groceries</option>
+                <option value="audio">Audio</option>
+                <option value="gaming">Gaming</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <input
+                type="number"
+                id="product-stock"
+                name="product_stock"
+                placeholder="Stock Quantity"
+                min="0"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <input
+                type="file"
+                id="product-image"
+                name="product_image"
+                required
+              />
+            </div>
+            <button type="submit" class="btn">Add Product</button>
+          </form>
+        </div>
+      </main>
+    </div>
+    <script>
+      function formatPrice(input) {
+        // Remove any characters that are not numbers or dots (for decimals)
+        let value = input.value.replace(/[^0-9.]/g, "");
+
+        // Split the value into integer and decimal parts
+        const parts = value.split(".");
+
+        // Add commas to the integer part
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+        // Join the integer and decimal parts back
+        input.value = parts.join(".");
+      }
+    </script>
+  </body>
+</html>

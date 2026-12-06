@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Submitted</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+    />
+    <!-- Link to the external CSS file -->
+    <link rel="stylesheet" href="static/success.css" />
+    <!-- Automatic redirect to login after 5 seconds -->
+    <meta http-equiv="refresh" content="5; url=/login" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Thank You, {{ name }}!</h1>
+      <p>Your form was submitted successfully.</p>
+      <p>You will be redirected to the login page shortly...</p>
+      <a href="/login" class="button">Go to Login</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,187 @@
+.container {
+  display: flex;
+  width: 100%;
+}
+
+aside {
+  width: 250px; /* Fixed width for the sidebar */
+}
+
+main {
+  flex-grow: 1; /* Main content takes up the remaining space */
+  padding: 20px;
+  background-color: var(--color-background);
+}
+
+.form-wrap {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 1200px; /* Set a fixed width */
+  max-width: 500%; /* Ensure it does not exceed the screen width */
+  margin: 0 auto;
+  margin-bottom: 400px;
+  margin-left: 50px;
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+.product-table th,
+.product-table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.product-table th {
+  background-color: var(--color-primary);
+  color: #fff;
+  font-weight: bold;
+}
+
+.product-table td img.product-image {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.product-table td {
+  vertical-align: middle;
+}
+
+.product-table td:nth-child(5) {
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+/*Stock*/
+.stock-actions-container {
+  display: flex; /* Use flexbox for layout */
+  justify-content: center; /* Center items horizontally */
+  align-items: center; /* Center items vertically */
+  gap: 10px; /* Space between items */
+}
+
+.stock-container {
+  display: flex; /* Use flexbox for stock quantity layout */
+  align-items: center; /* Center items vertically */
+  gap: 5px; /* Space between stock label and quantity controls */
+}
+
+.stock-input {
+  width: 60px; /* Set a fixed width for the stock input */
+  height: 30px; /* Match the height of buttons */
+  text-align: center; /* Center text in input */
+  border: 1px solid #ddd; /* Border for visibility */
+  border-radius: 5px; /* Rounded corners */
+  margin: 0;
+  font-size: 16px; /* Font size */
+  outline: none; /* Remove outline */
+}
+
+.stock-label {
+  font-size: 16px; /* Font size for the Stocks label */
+  color: #333; /* Text color for the Stocks label */
+}
+
+.update-button {
+  background-color: #27af23; /* Button color */
+  color: white; /* Text color */
+  border: none; /* No border */
+  border-radius: 5px; /* Rounded corners */
+  padding: 0; /* Remove padding, we'll use flexbox for centering */
+  cursor: pointer; /* Pointer cursor on hover */
+  font-size: 12px; /* Font size */
+  transition: background-color 0.3s; /* Transition effect */
+  width: 60px; /* Fixed width */
+  height: 30px; /* Fixed height */
+  margin-left: 20px;
+
+  /* Centering properties */
+  display: flex; /* Use flexbox */
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+}
+
+.update-button:hover {
+  background-color: #73db59; /* Darker shade on hover */
+}
+
+.quantity-container {
+  display: flex; /* Use flexbox for layout */
+  align-items: center; /* Center items vertically */
+}
+
+.quantity-button {
+  background-color: #5b16e5; /* Button color */
+  color: white; /* Button text color */
+  border: none; /* No border */
+  border-radius: 5px; /* Rounded corners */
+  width: 30px; /* Set a fixed width */
+  height: 30px; /* Set a fixed height */
+  font-size: 20px; /* Font size */
+  cursor: pointer; /* Pointer cursor on hover */
+  transition: background-color 0.3s; /* Transition for hover effect */
+  margin: 0; /* Remove any default margin */
+}
+
+/* Adjust the input field to match the button height */
+.quantity-input {
+  width: 60px; /* Set a fixed width */
+  height: 30px; /* Match the height of buttons */
+  text-align: center; /* Center text in input */
+  border: 1px solid #ddd; /* Border for visibility */
+  border-radius: 5px; /* Rounded corners */
+  margin: 0 5px; /* Add some margin between buttons and input */
+  font-size: 16px; /* Font size */
+  outline: none; /* Remove outline */
+}
+
+.quantity-button:hover {
+  background-color: #4a12c8; /* Darker shade on hover */
+}
+
+.remove-button {
+  background: none; /* No background */
+  border: none; /* No border */
+  cursor: pointer; /* Pointer cursor */
+  font-size: 15px; /* Font size for the remove icon */
+  color: red; /* Color for the remove icon */
+  margin-left: 14px;
+}
+
+.centered-header {
+  text-align: center; /* Center the text horizontally */
+  vertical-align: middle; /* Center the text vertically */
+}
+
+/* Hide spinner controls in number input */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none; /* Chrome, Safari, Edge */
+  margin: 0; /* Remove default margin */
+}
+
+input[type="number"] {
+  -moz-appearance: textfield; /* Firefox */
+}
+
+/*Modal Edit*/
+
+/* Responsive */
+@media (max-width: 768px) {
+  .product-table th,
+  .product-table td {
+    font-size: 14px;
+  }
+
+  aside {
+    width: 200px;
+  }
+}

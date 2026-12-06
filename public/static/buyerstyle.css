@@ -1,0 +1,617 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+body {
+  background-color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* dark mode*/
+.dark-theme-variables {
+  --color-background: #181a1e;
+  --color-white: #202528;
+  --color-dark: #edeffd;
+  --color-dark-variant: #a3bdcc;
+  --color-light: rgba(0, 0, 0, 0.4);
+  --box-shadow: 0 2rem 3rem var(--color-light);
+  --color-primary-variant: #ac94f4;
+}
+.theme-toggler {
+  background: var(--color-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 1.8rem;
+  width: 4.2rem;
+  cursor: pointer;
+  border-radius: var(--border-radius-1);
+}
+
+.right .theme-toggler span {
+  font-size: 1.2rem;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.right .theme-toggler span.active {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-radius: var(--border-radius-1);
+}
+
+/* Navbar */
+.navbar {
+  width: 100%;
+  background-color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  color: #5b16e5;
+}
+
+.navbar-top {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 20px;
+  background-color: #5b16e5; /* Darker shade for the top bar */
+  position: relative;
+  z-index: 1;
+}
+
+.navbar-links a,
+.navbar-right a {
+  color: white;
+  margin-right: 15px;
+  font-size: 12px;
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+}
+
+.navbar-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #5b16e5;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.logo-img {
+  width: 50px;
+  margin-right: 10px;
+}
+
+/* Updated Search Container Styles */
+.search-container {
+  display: flex; /* Use flexbox for layout */
+  align-items: center; /* Center items vertically */
+  flex-grow: 1; /* Allow it to grow */
+  max-width: 600px; /* Optional: limit the width */
+  margin: 0 20px; /* Optional: margin for spacing */
+}
+
+/* Wrapper for search bar and button */
+.search-bar-wrapper {
+  display: flex;
+  align-items: center; /* Center items vertically */
+  flex-grow: 1; /* Allow it to grow */
+  max-width: 800px; /* Optional: limit the width */
+  position: relative; /* Position relative for absolute elements */
+}
+
+/* Search Bar Styling with Outline */
+.search-bar {
+  width: 80%; /* Full width for the search bar */
+  padding: 10px; /* Padding for the search bar */
+  border-radius: 5px 0 0 5px; /* Rounded corners on left */
+  border: 1px solid #ddd; /* Border for visibility */
+}
+
+/* Search Button Styling */
+.search-button {
+  background-color: #5b16e5; /* Button color */
+  border: none; /* No border */
+  padding: 10px; /* Padding for the button */
+  cursor: pointer; /* Pointer cursor on hover */
+  border-radius: 0 5px 5px 0; /* Rounded corners on right */
+  color: white; /* Text color */
+  font-weight: bold;
+}
+
+.filter-button {
+  background-color: #5b16e5; /* Button color */
+  border: none; /* No border */
+  padding: 10px; /* Padding for the button */
+  cursor: pointer; /* Pointer cursor on hover */
+  border-radius: 5px; /* Equal rounded corners */
+  color: white; /* Text color */
+  display: flex; /* Use flexbox for alignment */
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+  width: 33px; /* Set a fixed width for the button */
+  height: 33px; /* Set a fixed height for the button */
+}
+
+.filter-button span {
+  font-size: 17px; /* Adjust this value to change the icon size */
+}
+
+.clear-search {
+  background: none; /* No background */
+  border: none; /* No border */
+  color: #aaa; /* Color for the "X" */
+  font-size: 20px; /* Size for the "X" */
+  cursor: pointer; /* Pointer cursor on hover */
+  position: absolute; /* Position it absolutely */
+  right: 100px; /* Position it inside the search bar */
+  top: 50%; /* Center it vertically */
+  transform: translateY(-50%); /* Adjust for vertical centering */
+  display: none; /* Initially hidden */
+}
+
+.clear-search:hover {
+  color: #5b16e5; /* Change color on hover */
+}
+
+.icon-container {
+  position: relative;
+}
+
+.icon-container a {
+  color: #5b16e5;
+  font-size: 25px;
+  text-decoration: none;
+  margin-right: 30px;
+}
+
+#notification {
+  display: none; /* Ensure it's hidden by default */
+  position: absolute; /* Position it relative to the parent */
+  background-color: #5b16e5; /* Dark background for contrast */
+  color: white; /* Text color */
+  padding: 10px; /* Padding for the text */
+  border-radius: 5px; /* Rounded corners */
+  z-index: 1000; /* Ensure it appears above other elements */
+  transition: opacity 0.5s ease; /* Smooth fade in/out */
+}
+
+/*Filter*/
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f9f9f9;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Dropdown Styling */
+.dropdown {
+  position: relative;
+  display: inline-block;
+  z-index: 10; /* Ensure dropdown stays above other elements */
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%; /* Ensure dropdown appears just below the trigger */
+  right: 0;
+  background-color: #f1f1f1;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 9999; /* Force dropdown above any elements */
+  color: #333;
+  overflow: visible; /* Prevent dropdown from being cut off */
+}
+
+.dropdown-content a {
+  font-size: 14px;
+  color: #333;
+  padding: 10px 15px;
+  text-decoration: none;
+  display: block;
+  background-color: white;
+  white-space: nowrap; /* Prevent text wrapping */
+}
+
+.dropdown-content a:hover {
+  background-color: #ddd;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Force parent containers to not cut off the dropdown */
+.nav-container,
+body {
+  overflow: visible !important; /* Ensure no overflow clipping */
+  position: relative;
+  z-index: 1; /* Ensure nav container stays behind the dropdown */
+}
+
+/* Optional: Add a fix for height cutoff issues */
+.dropdown-content {
+  max-height: 500px; /* Adjust as needed */
+  overflow-y: auto; /* Add scrolling if content exceeds screen */
+}
+
+.navbar-right .dropdown-content p {
+  padding: 10px 15px;
+  color: #666;
+  font-size: 14px;
+}
+
+/* Products Grid */
+.product-grid {
+  display: flex; /* Use Flexbox */
+  flex-wrap: wrap; /* Allow wrapping */
+  gap: 2px; /* Fixed space between cards */
+  justify-content: center; /* Center the cards */
+}
+
+/* Product Card */
+.product-card {
+  margin: 2px;
+  position: relative;
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-align: center;
+  width: 250px; /* Fixed width */
+  height: 400px; /* Fixed height */
+  background-color: #fff;
+}
+
+.product-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Product Card */
+.product-card {
+  display: flex;
+  flex-direction: column; /* Stack elements vertically */
+  justify-content: space-between; /* Distribute space between items */
+  border: 1px solid #ddd;
+  padding: 20px;
+  width: 250px; /* Adjust width as needed */
+  height: 400px; /* Set a fixed height for the product card */
+  box-sizing: border-box;
+}
+
+/* Product Image */
+.product-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Product Name */
+.product-name {
+  font-size: 16px;
+  color: #333;
+  margin: 10px 0;
+  text-align: left;
+  font-weight: bold;
+  height: 20px; /* Set a fixed height to avoid pushing the price down */
+  overflow: hidden; /* Hide overflow if the name is too long */
+}
+
+/* Product Description */
+.product-description {
+  font-size: 14px;
+  color: #666;
+  margin: 5px 0;
+  text-align: left;
+  height: 70px; /* Set a fixed height */
+  overflow: hidden; /* Hide overflow for long descriptions */
+}
+
+/* Product Price */
+.product-price {
+  font-size: 18px;
+  color: #5b16e5;
+  font-weight: bold;
+  text-align: left;
+  margin-top: auto; /* This will keep the price at the bottom */
+  margin-left: 0px;
+}
+
+/* Button styles */
+.btn-buy {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background-color: #5b16e5;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin: 0;
+}
+
+.btn-buy:hover {
+  background-color: #7e1bc4;
+}
+
+/* Parent Container for Slideshow */
+.slideshow-wrapper {
+  display: flex; /* Use flexbox to align items in a row */
+  justify-content: center; /* Center the slideshows horizontally */
+  align-items: center; /* Center the slideshows vertically (if needed) */
+  gap: 10px; /* Adjust gap to reduce space between slideshows */
+  margin: 20px 0; /* Optional: Add margin to the top and bottom */
+}
+
+/* Slideshow Container */
+.slideshow-container {
+  flex: 1; /* Allow each slideshow to grow and fill space */
+  max-width: 48%; /* Prevent them from being too wide, keeping some space for gap */
+  position: relative; /* Position relative for absolute elements inside */
+  overflow: hidden; /* Ensure no overflow */
+  border: 1px solid #ddd; /* Optional: Add a border */
+  border-radius: 10px; /* Optional: Rounded corners */
+  height: 248px;
+}
+
+/* Hide the images by default */
+.mySlides {
+  display: none;
+}
+
+/* Fade animation */
+.fade {
+  animation: fade 1.5s;
+}
+
+.product-card {
+  cursor: pointer; /* Change the cursor to a pointer */
+}
+
+@keyframes fade {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Next & previous buttons */
+.prev,
+.next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  padding: 16px;
+  margin-top: -22px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+  opacity: 0.8; /* Slightly transparent */
+}
+
+/* Position the "next button" to the right */
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+/* Show arrows on hover */
+.slideshow-container:hover .prev,
+.slideshow-container:hover .next {
+  opacity: 1; /* Show arrows when hovering */
+}
+
+/* Position the dots on top of the slideshow */
+.dots-container {
+  position: absolute; /* Position absolute to place on top of the slideshow */
+  bottom: 10px; /* Adjust bottom position */
+  left: 50%; /* Center the dots horizontally */
+  transform: translateX(-50%); /* Centering adjustment */
+  text-align: center; /* Center the dots */
+}
+
+/* The dots/bullets/indicators */
+.dot {
+  cursor: pointer;
+  height: 10px; /* Adjust height */
+  width: 10px; /* Adjust width */
+  margin: 0 4px; /* Space between dots */
+  background-color: #bbb; /* Default background color */
+  border-radius: 50%; /* Make dots circular */
+  display: inline-block; /* Display inline */
+  transition: background-color 0.6s ease; /* Smooth transition */
+}
+
+/* Add some hover effects */
+.slideshow-container:hover .prev,
+.slideshow-container:hover .next {
+  opacity: 1; /* Show arrows when hovering */
+}
+
+.active,
+.dot:hover {
+  background-color: #717171;
+}
+
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 15% auto; /* 15% from the top and centered */
+  padding: 20px;
+  border: 1px solid #888;
+  width: 300px; /* Could be more or less, depending on screen size */
+  text-align: center;
+  border-radius: 10px; /* Rounded corners */
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* Buttons */
+.btn {
+  background-color: #9a1fe0; /* Purple */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #7e1bc4; /* Darker purple */
+}
+
+/* Categories Section */
+.categories-section {
+  padding: 20px;
+  text-align: center;
+}
+
+.categories-container {
+  display: flex;
+  flex-wrap: wrap; /* Allow cards to wrap to the next line */
+  justify-content: center; /* Center the cards */
+  gap: 15px; /* Space between cards */
+}
+
+.category-card {
+  background-color: #f9f9f9; /* Light background for the card */
+  border: 1px solid #ddd; /* Border around the card */
+  border-radius: 10px; /* Rounded corners */
+  padding: 15px;
+  width: 150px; /* Fixed width for cards */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  transition: transform 0.3s; /* Smooth scaling effect */
+  margin-bottom: 30px;
+}
+
+.category-card:hover {
+  transform: scale(1.05); /* Slightly enlarge on hover */
+  cursor: pointer;
+}
+
+.category-card h3 {
+  margin: 10px 0; /* Margin for the title */
+  font-size: 16px; /* Font size for the category title */
+}
+
+.category-card img {
+  width: 100%; /* Make the image responsive */
+  height: auto; /* Maintain aspect ratio */
+  border-radius: 5px; /* Rounded corners for images */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .slideshow-container {
+    max-width: 100%; /* Ensure it takes full width on smaller screens */
+    height: auto; /* Allow height to adjust */
+  }
+
+  .mySlides img {
+    width: 100%; /* Make images take full width */
+    height: auto; /* Maintain aspect ratio */
+  }
+}
+
+@media (max-width: 1200px) {
+  .slideshow-container {
+    max-width: 100%; /* Ensure it takes full width on smaller screens */
+    height: auto; /* Allow height to adjust */
+  }
+
+  .mySlides img {
+    width: 100%; /* Make images take full width */
+    height: auto; /* Maintain aspect ratio */
+  }
+}
+
+@media (max-width: 1500px) {
+  .slideshow-container {
+    max-width: 100%; /* Ensure it takes full width on smaller screens */
+    height: auto; /* Allow height to adjust */
+  }
+
+  .mySlides img {
+    width: 100%; /* Make images take full width */
+    height: auto; /* Maintain aspect ratio */
+  }
+}
+
+@media (max-width: 1600px) {
+  .slideshow-container {
+    max-width: 100%; /* Ensure it takes full width on smaller screens */
+    height: auto; /* Allow height to adjust */
+  }
+
+  .mySlides img {
+    width: 100%; /* Make images take full width */
+    height: auto; /* Maintain aspect ratio */
+  }
+}

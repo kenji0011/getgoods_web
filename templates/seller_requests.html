@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seller Requests</title>
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/seller_requests.css" />
+    
+  </head>
+  <body>
+      <div class="container">
+          <aside>
+              <div class="top">
+                  <div class="logo">
+                    <a href="#">
+                        <img src="/static/images/GGs_logo_icon.png" alt="Logo" />
+                      </a>
+                      <h2>Get Goods</h2>                   
+                  </div>
+                  <div class="close" id="close-btn">
+                      <span class="material-icons-sharp">close</span>
+                  </div>
+              </div>
+  
+              <div class="sidebar">
+                  <a href="/admin-dashboard">
+                      <span class="material-icons-sharp">grid_view</span>
+                      <h3>Dashboard</h3>
+                  </a>
+                  
+  
+                  <a href="/seller-requests" class="active">
+                      <span class="material-icons-sharp">receipt</span>
+                      <h3>Seller Requests</h3>
+                  </a>
+  
+                  <a href="#">
+                      <span class="material-icons-sharp">person</span>
+                      <h3>Users</h3>
+                  </a>
+  
+                  <a href="#">
+                      <span class="material-icons-sharp">insights</span>
+                      <h3>Analytics</h3>
+                  </a>
+  
+                  <a href="#">
+                      <span class="material-icons-sharp">mail</span>
+                      <h3>Messages</h3>
+                      <span class="message-count">69</span>
+                      
+                  <a href="#">
+                      <span class="material-icons-sharp">inventory</span>
+                      <h3>Products</h3>
+                  </a>
+  
+                  <a href="#">
+                      <span class="material-icons-sharp">report</span>
+                      <h3>Reports</h3>
+                  </a>
+  
+                  <a href="#">
+                      <span class="material-icons-sharp">settings</span>
+                      <h3>Settings</h3>
+                  </a>
+  
+                  <a href="#">
+                      <span class="material-icons-sharp">add</span>
+                      <h3>Add Product</h3>
+  
+                  <a href="/logout">
+                      <span class="material-icons-sharp">logout</span>
+                      <h3>Log Out</h3>
+                  </a>
+              </div>
+          </aside>
+
+          <main>
+            <h1>Seller Requests</h1>
+            <div class="seller-card-container">
+                {% for request in requests %}
+                <div class="seller-card" id="seller-card-{{ request.id }}">
+                    <div class="seller-info">
+                        <h3>Shop Name: {{ request.shop_name }}</h3>
+                        <p>Email: {{ request.email }}</p>
+                        <p>Phone Number: {{ request.phone_number }}</p>
+                        <p>Business Type: {{ request.business_type }}</p>
+                        <p>Pickup Address: {{ request.pickup_address }}</p>
+                        <img src="{{ request.bir_cert }}" alt="BIR Certificate" />
+                    </div>
+                    <div class="action-buttons">
+                        <form action="/approve_seller/{{ request.id }}" method="POST" id="approve-form-{{ request.id }}" onsubmit="return handleSellerAction(this, 'approved', 'Seller Approved');">
+                            <button type="submit">Approve</button>
+                        </form>
+                        <form action="/reject_seller/{{ request.id }}" method="POST" id="reject-form-{{ request.id }}" onsubmit="return handleSellerAction(this, 'rejected', 'Seller Denied');">
+                            <button type="submit">Reject</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+                
+            
+                <!-- Add more seller cards as needed -->
+            </div>
+        </main>
+    </div>
+    <script src="/static/seller-request.js"></script>
+    <script src="/static/dark_mode.js"></script>
+    
+</body>
+</html>

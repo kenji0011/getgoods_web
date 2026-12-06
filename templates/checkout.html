@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout</title>
+    <link rel="stylesheet" href="/static/checkout.css" />
+    <link rel="stylesheet" href="/static/buyerstyle.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=location_on"
+    />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <div class="navbar">
+      <div class="navbar-top">
+        <div class="navbar-links">
+          <a href="/seller-centre">Seller Centre</a>
+          <a href="/start-sell">Start Selling</a>
+          <a href="#">Download</a>
+          <a href="#">Follow us on</a>
+          <a href="https://www.facebook.com/justin.luzande.1" target="_blank"
+            ><i class="bx bxl-facebook"></i
+          ></a>
+          <a href="#"><i class="bx bxl-instagram"></i></a>
+        </div>
+        <div class="navbar-right">
+          <div class="dropdown">
+            <a href="#"><i class="bx bx-bell"></i> Notifications</a>
+            <div class="dropdown-content">
+              <p>No new notifications</p>
+            </div>
+          </div>
+          <div class="dropdown">
+            <a href="#"><i class="bx bx-user"></i> {{ user }}</a>
+            <div class="dropdown-content">
+              <a href="/my-account">My Account</a>
+              <a href="/my-purchases">My Purchases</a>
+              <a href="#" id="logout-btn">Logout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="navbar-bottom">
+        <a href="/home" class="logo">
+          <img
+            src="/static/images/GGs_logo_icon.png"
+            alt="Logo"
+            class="logo-img"
+          />GetGoods Checkout
+        </a>
+      </div>
+    </div>
+
+    <div class="checkout-container">
+      <form method="POST" action="{{ url_for('checkout') }}">
+        <div class="delivery-address-section">
+          <h3>
+            <span class="material-symbols-outlined">location_on</span>
+            Delivery Address
+          </h3>
+          {% if user_address %}
+          <p>Your current delivery address is:</p>
+          <p>{{ user_address.address }}</p>
+          <button class="change-button">Change</button>
+          <div class="separator"></div>
+          {% else %}
+          <p>You have not saved any delivery addresses yet. Please add one.</p>
+          {% endif %}
+        </div>
+
+        <div class="products-ordered">
+          <h3>Products Ordered</h3>
+          {% if cart_items %} {% for product in cart_items %}
+          <div class="product-item">
+            <p>{{ product.product_name }} (x{{ product.quantity }})</p>
+            <p>₱{{ product.product_price | currency_format }}</p>
+          </div>
+          {% endfor %} {% else %}
+          <p>No products selected.</p>
+          {% endif %}
+          <p class="subtotal">
+            Order Total: <strong>₱{{ cart_total | currency_format }}</strong>
+          </p>
+        </div>
+
+        <div class="payment-method">
+          <h3>Payment Method</h3>
+          <div class="method-options">
+            <button type="button">Cash on Delivery</button>
+            <button type="button">Online Banking</button>
+            <button type="button">GGPayLater</button>
+          </div>
+          <p class="total-payment">
+            Total Payment: ₱{{ cart_total | currency_format }}
+          </p>
+          <div class="order-actions">
+            <input type="hidden" name="selected_items" id="selected-items" />
+            <button
+              type="submit"
+              id="place-order-button"
+              class="place-order-btn"
+            >
+              Place Order
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <script src="/static/checkout.js"></script>
+  </body>
+</html>

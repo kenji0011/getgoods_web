@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ product.name }} - Product Details</title>
+    <link rel="stylesheet" href="/static/product_details.css" />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <div class="navbar">
+      <div class="navbar-top">
+        <div class="navbar-links">
+          <a href="/seller-centre">Seller Centre</a>
+          <!-- Redirects to the seller dashboard -->
+          <a href="/start-sell">Start Selling</a>
+          <a href="#">Download</a>
+          <a href="#">Follow us on</a>
+          <a href="https://www.facebook.com/justin.luzande.1" target="_blank">
+            <i class="bx bxl-facebook"></i>
+          </a>
+          <a href="#"><i class="bx bxl-instagram"></i></a>
+        </div>
+        <div class="navbar-right">
+          <div class="dropdown">
+            <a href="#"><i class="bx bx-bell"></i> Notifications</a>
+            <div class="dropdown-content">
+              <p>No new notifications</p>
+              <!-- Example notification item -->
+            </div>
+          </div>
+          <div class="dropdown">
+            <a href="#"><i class="bx bx-user"></i> {{ user }}</a>
+            <div class="dropdown-content">
+              <a href="/my-account">My Account</a>
+              <a href="/my-purchases">My Purchases</a>
+              <a href="#" id="logout-btn">Logout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="navbar-bottom">
+        <a href="/home" class="logo">
+          <img
+            src="/static/images/GGs_logo_icon.png"
+            alt="Logo"
+            class="logo-img"
+          />GetGoods
+        </a>
+
+        <div class="icon-container">
+          <a href="/cart">
+            <i class="bx bx-cart"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+      <div class="product-details-container">
+        <img
+          src="{{ url_for('get_image', product_id=product.id) }}"
+          alt="{{ product.name }}"
+          class="product-image"
+        />
+        <div class="product-info">
+          <h2 class="product-name">{{ product.name }}</h2>
+          <p class="product-description">{{ product.description }}</p>
+          <div class="product-price">
+            ₱{{ product.price | currency_format }}
+          </div>
+          <div class="quantity-container">
+            <label for="quantity">Quantity</label>
+            <div class="quantity-input-wrapper">
+              <button
+                id="decrease-quantity"
+                class="quantity-button"
+                onclick="changeQuantity(-1)"
+              >
+                -
+              </button>
+              <input
+                type="number"
+                id="quantity"
+                value="1"
+                min="1"
+                class="quantity-input"
+              />
+              <button
+                id="increase-quantity"
+                class="quantity-button"
+                onclick="changeQuantity(1)"
+              >
+                +
+              </button>
+            </div>
+            <div class="product-stock">
+              <span class="stock-label"
+                >{{ product.stock }} pieces available</span
+              >
+            </div>
+          </div>
+          <div class="button-container">
+            <button id="add-to-cart-button" class="btn-buy">
+              <span class="material-icons-sharp">add_shopping_cart</span>
+              Add to Cart
+              <div class="button-container">
+                <form id="buy-now-form" action="{{ url_for('checkout') }}" method="POST">
+                    <input type="hidden" name="product_id" value="{{ product.id }}">
+                    <input type="hidden" name="quantity" value="1"> <!-- Default quantity -->
+                    <button type="submit" id="checkout-button" class="btn-checkout">Buy Now</button>
+                </form>
+            </div>
+        </div>
+      </div>
+
+      <!-- Seller Details Container -->
+      <div class="seller-details-container">
+        <h3>Seller Information</h3> <!-- Heading for Seller Information -->
+        <div class="seller-details">
+            <div class="seller-name">Shop Name: {{ product.seller_name }}</div>
+            <div class="seller-contact">Contact: {{ product.seller_contact }}</div>
+            <div class="seller-rating">Rating: {{ product.seller_rating }}</div>
+            <p class="seller-description">About the seller: {{ product.seller_description }}</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("add-to-cart-button").onclick = function () {
+            const productId = "{{ product.id }}"; // Get the product ID
+            const quantity = parseInt(document.getElementById("quantity").value);
+            const stock = "{{ product.stock }}"; // Get the available stock
+        
+            // Check if quantity is valid and does not exceed available stock
+            if (quantity <= 0) {
+                alert("Please select a valid quantity.");
+                return;
+            }
+        
+            if (stock <= 0) {
+                showNotification("Sorry, the product is out of stock.");
+                return;
+            }
+        
+            if (quantity > stock) {
+                alert("Cannot add to cart. Only " + stock + " item(s) available.");
+                return;
+            }
+        
+            addToCart(productId, quantity);
+        };
+        
+        function showNotification(message) {
+            const notification = document.createElement("div");
+            notification.innerText = message;
+            notification.style.position = "fixed";
+            notification.style.top = "50%"; // Position from the top
+            notification.style.left = "50%"; // Position from the left
+            notification.style.transform = "translate(-50%, -50%)"; // Center it
+            notification.style.backgroundColor = "#f44336"; // Red background for error
+            notification.style.color = "white"; // White text color
+            notification.style.padding = "15px";
+            notification.style.borderRadius = "5px";
+            notification.style.zIndex = "1000";
+            notification.style.textAlign = "center"; // Center the text
+        
+            document.body.appendChild(notification);
+        
+            setTimeout(() => {
+                notification.remove();
+            }, 3000); // Adjust the duration as needed
+        }
+        
+        function addToCart(productId, quantity) {
+            // Send AJAX request to add the product to the cart
+            fetch('/add-to-cart', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ product_id: productId, quantity: quantity })
+            })
+            .then(response => {
+                if (response.ok) {
+                    showNotification("Product added to cart successfully!");
+                } else {
+                    return response.json().then(data => {
+                        throw new Error(data.error || 'Failed to add to cart');
+                    });
+                }
+            })
+            .catch(error => {
+                showNotification("Error adding product to cart: " + error.message);
+            });
+        }
+    </script>
+
+    <script>
+      function changeQuantity(change) {
+        const quantityInput = document.getElementById("quantity");
+        let currentQuantity = parseInt(quantityInput.value);
+
+        // Update the quantity based on the button clicked
+        if (currentQuantity + change >= 1) {
+          // Ensure quantity does not go below 1
+          currentQuantity += change;
+          quantityInput.value = currentQuantity; // Update the displayed quantity
+        }
+      }
+    </script>
+  </body>
+</html>

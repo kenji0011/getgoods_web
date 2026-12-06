@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Seller Registration</title>
+    <link rel="stylesheet" href="/static/seller-register.css" />
+    <!-- Include any icons library like Material Icons or FontAwesome -->
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <img
+          src="/static/images/GGs_logo_icon.png"
+          alt="GetGoods Logo"
+          class="logo"
+        />
+        <h2>GetGoods Seller Centre</h2>
+
+        <div class="profile-info">
+            <img
+              src="/static/images/Bossing2.jpg"
+              alt="Profile Image"
+              class="profile-image"
+              id="profile-image"
+            />
+            <span>{{ user }}</span>
+            
+            <!-- Dropdown Content -->
+            <div class="dropdown-content" id="dropdown-content">
+              <a href="/logout" id="logout-link">Logout</a>
+            </div>
+          </div>
+    </header>
+
+    
+
+    <section class="registration">
+      <div class="registration-container">
+        <div class="welcome-message">
+          <img
+            src="/static/images/register.png"
+            alt="Registration Illustration"
+            class="illustration"
+          />
+          <h2>Welcome to GetGoods Seller Centre!</h2>
+          <p>
+            To get started, register as a seller by providing the necessary
+            information.
+          </p>
+          <a href="/start-register">
+            <button class="registration-btn">Start Registration</button></a
+          >
+        </div>
+      </div>
+    </section>
+     <!-- Inline JavaScript at the bottom -->
+     <script>
+        // Toggle the dropdown on click
+        document.getElementById('profile-image').addEventListener('click', function() {
+          const dropdown = document.getElementById('dropdown-content');
+          dropdown.style.display = (dropdown.style.display === 'block') ? 'none' : 'block';
+        });
+
+        // Hide dropdown if clicked outside
+        window.onclick = function(event) {
+          if (!event.target.matches('.profile-image')) {
+            const dropdowns = document.getElementsByClassName("dropdown-content");
+            for (let i = 0; i < dropdowns.length; i++) {
+              const openDropdown = dropdowns[i];
+              if (openDropdown.style.display === 'block') {
+                openDropdown.style.display = 'none';
+              }
+            }
+          }
+        };
+    </script>
+  </body>
+</html>

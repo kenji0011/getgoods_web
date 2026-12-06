@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/products.css" />
+    <link rel="stylesheet" href="/static/dashboard.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp"
+      rel="stylesheet"
+    />
+    <title>Manage Products</title>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <aside>
+        <div class="top">
+          <div class="logo">
+            <a href="/home">
+              <img src="/static/images/GGs_logo_icon.png" alt="Logo" />
+            </a>
+
+            <h2>Get Goods</h2>
+          </div>
+          <div class="close" id="close-btn">
+            <span class="material-icons-sharp">close</span>
+          </div>
+        </div>
+        <div class="sidebar">
+          <a href="/dashboard">
+            <span class="material-icons-sharp">grid_view</span>
+            <h3>Dashboard</h3>
+          </a>
+          <a href="#">
+            <span class="material-icons-sharp">person</span>
+            <h3>Customers</h3>
+          </a>
+          <a href="#">
+            <span class="material-icons-sharp">receipt</span>
+            <h3>Orders</h3>
+          </a>
+          <a href="#">
+            <span class="material-icons-sharp">insights</span>
+            <h3>Analytics</h3>
+          </a>
+          <a href="#">
+            <span class="material-icons-sharp">mail</span>
+            <h3>Messages</h3>
+            <span class="message-count">69</span>
+          </a>
+
+          <a href="/products" class="active">
+            <span class="material-icons-sharp">inventory</span>
+            <h3>Products</h3>
+          </a>
+          <a href="#">
+            <span class="material-icons-sharp">report</span>
+            <h3>Reports</h3>
+          </a>
+          <a href="#">
+            <span class="material-icons-sharp">settings</span>
+            <h3>Settings</h3>
+          </a>
+          <a href="/add-product">
+            <span class="material-icons-sharp">add</span>
+            <h3>Add Product</h3>
+          </a>
+          <a href="/login">
+            <span class="material-icons-sharp">logout</span>
+            <h3>Log Out</h3>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="product-list">
+        <div class="form-wrap">
+          <h2>Product List</h2>
+          <table class="product-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th class="centered-header">Stock</th>
+                <th class="centered-header">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if products %} {% for product in products %}
+              <tr>
+                <td>{{ product.id }}</td>
+                <td>
+                  <img
+                    src="{{ url_for('get_image', product_id=product.id) }}"
+                    alt="{{ product.name }}"
+                    class="product-image"
+                  />
+                </td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.description }}</td>
+                <td>₱{{ product.price | currency_format }}</td>
+                <td>{{ product.category }}</td>
+                <td>
+                  <div class="stock-actions-container">
+                    <div class="stock-container">
+                      <button
+                        class="quantity-button"
+                        onclick="updateStock('{{ product.id }}', 1)"
+                      >
+                        +
+                      </button>
+                      <input
+                        type="number"
+                        id="stock-{{ product.id }}"
+                        value="{{ product.stock }}"
+                        min="0"
+                        class="stock-input"
+                        onchange="updateStockDirectly('{{ product.id }}')"
+                      />
+                      <button
+                        class="quantity-button"
+                        onclick="updateStock('{{ product.id }}', -1)"
+                      >
+                        -
+                      </button>
+                      <button
+                        class="update-button"
+                        onclick="updateStockDirectly('{{ product.id }}')"
+                      >
+                        Update
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <button
+                    class="remove-button"
+                    onclick="removeProduct('{{ product.id }}')"
+                  >
+                    <i class="fas fa-trash" style="color: red"></i>
+                  </button>
+                </td>
+              </tr>
+              {% endfor %} {% else %}
+              <tr>
+                <td colspan="8">No products available at the moment.</td>
+              </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+    <script src="/static/product-list.js"></script>
+  </body>
+</html>

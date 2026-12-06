@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="/static/cart.css" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <div class="navbar">
+      <div class="navbar-top">
+        <div class="navbar-links">
+          <a href="/seller-centre">Seller Centre</a>
+          <a href="/start-sell">Start Selling</a>
+          <a href="#">Download</a>
+          <a href="#">Follow us on</a>
+          <a href="https://www.facebook.com/justin.luzande.1" target="_blank">
+            <i class="bx bxl-facebook"></i>
+          </a>
+          <a href="#"><i class="bx bxl-instagram"></i></a>
+        </div>
+        <div class="navbar-right">
+          <div class="dropdown">
+            <a href="#"><i class="bx bx-bell"></i> Notifications</a>
+            <div class="dropdown-content">
+              <p>No new notifications</p>
+            </div>
+          </div>
+          <div class="dropdown">
+            <a href="#"><i class="bx bx-user"></i> {{ user }}</a>
+            <div class="dropdown-content">
+              <a href="/my-account">My Account</a>
+              <a href="/my-purchases">My Purchases</a>
+              <a href="#" id="logout-btn">Logout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="navbar-bottom">
+        <a href="/home" class="logo">
+          <img
+            src="/static/images/GGs_logo_icon.png"
+            alt="Logo"
+            class="logo-img"
+          />
+          Shopping Cart
+        </a>
+        <div class="search-container">
+          <div class="search-bar-wrapper">
+            <input
+              type="text"
+              id="cart-search-bar"
+              class="search-bar"
+              placeholder="Search Cart Items..."
+            />
+            <button
+              class="clear-search"
+              id="cart-clear-search"
+              style="display: none"
+            >
+              &times;
+            </button>
+            <!-- Clear Button -->
+            <button class="search-button" id="cart-search-button">
+              <i class="bx bx-search"></i>
+            </button>
+            <button
+              class="clear-search"
+              id="clear-search"
+              style="display: none"
+            >
+              X
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logout Modal -->
+    <div id="logoutModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <p>Are you sure you want to logout?</p>
+        <button class="btn" id="confirmLogout">Yes, Logout</button>
+        <button class="btn" id="cancelLogout">Cancel</button>
+      </div>
+    </div>
+
+    <div id="cart-container">
+      <!-- Header Row -->
+      <div class="product-header">
+        <div class="header-item">Product</div>
+        <div class="header-item">Unit Price</div>
+        <div class="header-item">Quantity</div>
+        <div class="header-item">Actions</div>
+      </div>
+
+      {% if cart_items %} {% for item in cart_items %}
+      <div class="product-card" id="product-{{ item.cart_item_id }}">
+        <div class="product-info">
+          <input
+            type="checkbox"
+            class="product-checkbox"
+            id="product-{{ item.cart_item_id }}"
+            data-price="{{ item.price }}"
+            onchange="updateTotalPrice()"
+          />
+          <div class="product-details">
+            <div class="image-name-container">
+              <img
+                src="{{ url_for('get_image', product_id=item.product_id) }}"
+                alt="{{ item.name }}"
+                class="product-image"
+              />
+              <div class="product-name-container">
+                <h3 class="product-name">{{ item.name }}</h3>
+                <p class="product-description">{{ item.description }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="product-price">₱{{ item.price | currency_format }}</div>
+        <div class="product-quantity">
+          <button
+            class="quantity-btn"
+            onclick="updateQuantity('{{ item.cart_item_id }}', -1)"
+          >
+            -
+          </button>
+          <input
+            type="number"
+            id="quantity-display-{{ item.cart_item_id }}"
+            value="{{ item.quantity }}"
+            min="1"
+            style="width: 30px; text-align: center"
+            onchange="updateQuantity('{{ item.cart_item_id }}', this.value - '{{ item.quantity }}')"
+          />
+          <button
+            class="quantity-btn"
+            onclick="updateQuantity('{{ item.cart_item_id }}', 1)"
+          >
+            +
+          </button>
+        </div>
+        <div class="product-actions">
+          <button
+            class="btn btn-danger remove-button"
+            onclick="removeProduct('{{ item.cart_item_id }}')"
+            type="button"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+      {% endfor %} {% else %}
+      <p class="empty-cart-message">Your cart is empty. Start shopping now!</p>
+      {% endif %}
+    </div>
+
+    {% if cart_items %}
+    <footer class="footer-container">
+      <div class="cart-controls">
+        <div class="left-controls">
+          <input
+            type="checkbox"
+            id="select-all"
+            aria-label="Select all items"
+          />
+          <label for="select-all">Select All</label>
+        </div>
+        <div class="right-controls">
+          <span class="total-text">
+            Total ({{ cart_items|length }} item{{ cart_items|length > 1 and 's'
+            or '' }}):
+          </span>
+          <span class="total-price" id="total-price">₱0.00</span>
+          <form id="checkout-form" action="{{ url_for('checkout') }}" method="POST">
+            <button type="submit" class="checkout-btn">Check Out</button>
+        </form>
+        
+      </div>
+    </footer>
+    {% endif %}
+
+    <script src="/static/cart.js" defer></script>
+    <script>
+      document.getElementById("checkout-form").addEventListener("submit", function (event) {
+        const selectedItems = [];
+        const checkboxes = document.querySelectorAll(".product-checkbox:checked");
+    
+        checkboxes.forEach((checkbox) => {
+            const cartItemId = checkbox.id.split("-")[1];
+            const quantityInput = document.getElementById(`quantity-display-${cartItemId}`);
+            const quantity = parseInt(quantityInput.value, 10);
+            selectedItems.push({ cart_item_id: cartItemId, quantity: quantity });
+        });
+    
+        if (selectedItems.length === 0) {
+            event.preventDefault();
+            alert("Please select at least one item to checkout.");
+            return;
+        }
+    
+        const hiddenInput = document.createElement("input");
+        hiddenInput.type = "hidden";
+        hiddenInput.name = "selected_items";
+        hiddenInput.value = JSON.stringify(selectedItems);
+        this.appendChild(hiddenInput);
+    });
+    
+    </script>
+    
+  </body>
+</html>

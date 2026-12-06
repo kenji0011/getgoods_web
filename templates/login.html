@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <style>
+      .show-password {
+        cursor: pointer;
+        background: none;
+        border: none;
+        color: #007bff;
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .input-box {
+        position: relative;
+        margin: 20px 0;
+      }
+
+      .input-box input {
+        width: 100%;
+        padding-right: 40px;
+      }
+
+      .social-login-container {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .social-login-container p {
+        font-size: 16px;
+        color: #ffffff;
+        margin-bottom: 20px;
+      }
+
+      .social-buttons {
+        display: flex;
+        justify-content: center;
+        margin-top: 10px;
+      }
+
+      .social-buttons a {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 10px;
+        background-color: #ffffff;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        transition: box-shadow 0.3s ease;
+      }
+
+      .social-buttons a:hover {
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      .google-btn {
+        border: 2px solid #db4437; /* Google red */
+      }
+
+      .facebook-btn {
+        border: 2px solid #3b5998; /* Facebook blue */
+      }
+
+      .social-buttons img {
+        width: 30px;
+        height: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <form action="/login" method="POST">
+        <h1>Login to GetGoods</h1>
+
+        <div class="input-box">
+          <input type="email" name="email" placeholder="Email" required />
+          <i class="bx bxs-envelope"></i>
+        </div>
+
+        <div class="input-box">
+          <input
+            type="password"
+            id="login-password"
+            name="password"
+            placeholder="Password"
+            required
+          />
+          <i class="bx bxs-lock-alt"></i>
+          <button
+            type="button"
+            class="show-password"
+            onclick="togglePassword('login-password')"
+          >
+            👁️
+          </button>
+        </div>
+
+        <button type="submit" class="btn">Login</button>
+
+        <div class="social-login-container">
+          <p>or Login with</p>
+          <div class="social-buttons">
+            <!-- Google login -->
+            <a href="/login/google" class="google-btn">
+              <img
+                src="/static/add-product-img/googlelogo.png"
+                alt="Google Logo"
+              />
+            </a>
+
+            <!-- Facebook login -->
+            <a href="#" class="facebook-btn">
+              <img
+                src="/static/add-product-img/fblogo.png"
+                alt="Facebook Logo"
+              />
+            </a>
+          </div>
+        </div>
+
+        <div class="register-link">
+          <p>
+            Don't have an account? <a href="/" class="white-link">Register</a>
+          </p>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      function togglePassword(inputId) {
+        const inputField = document.getElementById(inputId);
+        const currentType = inputField.getAttribute("type");
+
+        if (currentType === "password") {
+          inputField.setAttribute("type", "text");
+        } else {
+          inputField.setAttribute("type", "password");
+        }
+      }
+    </script>
+  </body>
+</html>

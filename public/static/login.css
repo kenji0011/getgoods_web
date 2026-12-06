@@ -1,0 +1,190 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100vh;
+  background-color: rgb(255, 255, 255);
+  background-image: url("images/purple2.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  padding-right: 10%;
+}
+
+/* Login Body */
+.wrapper {
+  width: 420px;
+  height: auto;
+  background-color: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  padding: 30px 40px;
+  border-radius: 10px;
+  /* Add a shadow for depth */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(20px);
+}
+
+.wrapper h1 {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.wrapper .input-box {
+  position: relative;
+  width: 100%;
+  height: 50px;
+  background: transparent;
+  margin: 30px 0;
+  border-radius: 25px;
+  outline: rgb(255, 255, 255);
+}
+
+.flash-message {
+  color: red; /* Change to your desired color */
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.input-box input {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 40px;
+  font-size: 16px;
+
+  padding: 20px 45px 20px 20px;
+}
+
+.input-box i {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+}
+
+.wrapper .remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14.5px;
+  margin: -15px 0 15px;
+}
+
+.remember-forgot label input {
+  accent-color: #ffff;
+  margin-right: 3px;
+}
+
+.remember-forgot a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.remember-forgot a:hover {
+  text-decoration: underline;
+}
+
+/* Default button style */
+.wrapper .btn {
+  width: 100%;
+  height: 45px;
+  background: #ffffff;
+  border: none;
+  outline: none;
+  border-radius: 40px;
+  font-size: 16px;
+  color: #000000;
+  font-weight: 600;
+  margin-bottom: 15px;
+  transition: transform 0.2s ease, background-color 0.3s ease,
+    box-shadow 0.3s ease; /* Smooth transitions for transform, color, and shadow */
+}
+
+.white-link {
+  color: white;
+  font-weight: bold;
+}
+
+/* Button hover effect */
+.wrapper .btn:hover {
+  transform: scale(1.05);
+  background-color: #9a1fe0;
+  box-shadow: 0 0 20px rgba(144, 18, 148, 0.6);
+}
+
+/* Button active/click effect */
+.wrapper .btn:active {
+  transform: scale(0.95);
+  transition: transform 0.1s ease;
+}
+
+/* Return to normal size after click */
+.wrapper .btn:active {
+  transform: scale(1);
+}
+
+.wrapper .register-link {
+  font-size: 14.5px;
+  text-align: center;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.register-link p a {
+  color: #ffffff;
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+.register-link p a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1000px) {
+  body {
+    justify-content: center;
+    align-items: center;
+    background-position: center;
+    background-size: cover;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .wrapper {
+    width: 90%;
+    max-width: 400px;
+  }
+
+  .wrapper h1 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    background-size: cover; /* Ensure the background image fully covers the screen */
+    padding: 20px;
+  }
+
+  .wrapper {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .wrapper h1 {
+    font-size: 20px; /* Further reduce heading size */
+  }
+}

@@ -1,0 +1,445 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+body {
+  background-color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navbar */
+.navbar {
+  width: 100%;
+  background-color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  color: #5b16e5;
+}
+
+.navbar-top {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 20px;
+  background-color: #5b16e5; /* Darker shade for the top bar */
+  position: relative;
+  z-index: 1;
+}
+
+.navbar-links a,
+.navbar-right a {
+  color: white;
+  margin-right: 15px;
+  font-size: 12px;
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+}
+
+.navbar-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #5b16e5;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.logo-img {
+  width: 50px;
+  margin-right: 10px;
+}
+
+/* Updated Search Container Styles */
+.search-container {
+  display: flex; /* Use flexbox for layout */
+  align-items: center; /* Center items vertically */
+  flex-grow: 1; /* Allow it to grow */
+  max-width: 600px; /* Optional: limit the width */
+  margin: 0 20px; /* Optional: margin for spacing */
+}
+
+/* Wrapper for search bar and button */
+.search-bar-wrapper {
+  display: flex;
+  align-items: center; /* Center items vertically */
+  flex-grow: 1; /* Allow it to grow */
+  max-width: 800px; /* Optional: limit the width */
+  position: relative; /* Position relative for absolute elements */
+}
+
+/* Search Bar Styling with Outline */
+.search-bar {
+  width: 80%; /* Full width for the search bar */
+  padding: 10px; /* Padding for the search bar */
+  border-radius: 5px 0 0 5px; /* Rounded corners on left */
+  border: 1px solid #ddd; /* Border for visibility */
+}
+
+/* Search Button Styling */
+.search-button {
+  background-color: #5b16e5; /* Button color */
+  border: none; /* No border */
+  padding: 10px; /* Padding for the button */
+  cursor: pointer; /* Pointer cursor on hover */
+  border-radius: 0 5px 5px 0; /* Rounded corners on right */
+  color: white; /* Text color */
+}
+
+.clear-search {
+  background: none; /* No background */
+  border: none; /* No border */
+  color: #aaa; /* Color for the "X" */
+  font-size: 20px; /* Size for the "X" */
+  cursor: pointer; /* Pointer cursor on hover */
+  position: absolute; /* Position it absolutely */
+  right: 100px; /* Position it inside the search bar */
+  top: 50%; /* Center it vertically */
+  transform: translateY(-50%); /* Adjust for vertical centering */
+  display: none; /* Initially hidden */
+}
+
+.clear-search:hover {
+  color: #5b16e5; /* Change color on hover */
+}
+
+.icon-container {
+  position: relative;
+}
+
+.icon-container a {
+  color: #5b16e5;
+  font-size: 25px;
+  text-decoration: none;
+  margin-right: 30px;
+}
+
+#notification {
+  display: none; /* Ensure it's hidden by default */
+  position: absolute; /* Position it relative to the parent */
+  background-color: #5b16e5; /* Dark background for contrast */
+  color: white; /* Text color */
+  padding: 10px; /* Padding for the text */
+  border-radius: 5px; /* Rounded corners */
+  z-index: 1000; /* Ensure it appears above other elements */
+  transition: opacity 0.5s ease; /* Smooth fade in/out */
+}
+
+/* Dropdown Styling */
+.dropdown {
+  position: relative;
+  display: inline-block;
+  z-index: 10; /* Ensure dropdown stays above other elements */
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%; /* Ensure dropdown appears just below the trigger */
+  right: 0;
+  background-color: #f1f1f1;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 9999; /* Force dropdown above any elements */
+  color: #333;
+  overflow: visible; /* Prevent dropdown from being cut off */
+}
+
+.dropdown-content a {
+  font-size: 14px;
+  color: #333;
+  padding: 10px 15px;
+  text-decoration: none;
+  display: block;
+  background-color: white;
+  white-space: nowrap; /* Prevent text wrapping */
+}
+
+.dropdown-content a:hover {
+  background-color: #ddd;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Force parent containers to not cut off the dropdown */
+.nav-container,
+body {
+  overflow: visible !important; /* Ensure no overflow clipping */
+  position: relative;
+  z-index: 1; /* Ensure nav container stays behind the dropdown */
+}
+
+/* Optional: Add a fix for height cutoff issues */
+.dropdown-content {
+  max-height: 500px; /* Adjust as needed */
+  overflow-y: auto; /* Add scrolling if content exceeds screen */
+}
+
+.navbar-right .dropdown-content p {
+  padding: 10px 15px;
+  color: #666;
+  font-size: 14px;
+}
+
+/* Main Container */
+.main-container {
+  width: 100%; /* Use full width up to max-width */
+  max-width: 1200px; /* Maximum width for larger screens */
+  margin: 0 auto; /* Center the container */
+  padding: 20px; /* Optional: Add padding inside the container */
+  box-sizing: border-box; /* Include padding in width calculations */
+}
+
+/* Product Details Container */
+.product-details-container {
+  display: flex; /* Use flexbox for layout */
+  max-width: 800px; /* Ensure it doesn't exceed the main container */
+  height: 300px;
+  margin: 20px auto; /* Center the card */
+  padding: 20px; /* Padding inside the card */
+  border: 1px solid #ddd; /* Border for the card */
+  border-radius: 10px; /* Rounded corners */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Shadow for depth */
+  background-color: #fff; /* Background color */
+  margin-top: 20px;
+}
+
+.product-image {
+  width: 300px; /* Set a specific width for the image */
+  height: 300px; /* Set a specific height for the image */
+  object-fit: cover; /* Maintain aspect ratio and cover the area */
+  border-radius: 10px; /* Rounded corners for the image */
+  margin-right: 20px; /* Space between image and text */
+}
+
+.product-info {
+  display: flex; /* Use flexbox for product info */
+  flex-direction: column; /* Arrange items in a column */
+  justify-content: flex-start; /* Align items to the start */
+}
+
+.product-name {
+  font-size: 24px; /* Font size for product name */
+  font-weight: bold; /* Bold font for product name */
+  margin: 10px 0; /* Margin above and below */
+}
+
+.product-description {
+  font-size: 16px; /* Font size for product description */
+  margin: 10px 0; /* Margin above and below */
+  color: #555; /* Text color for description */
+}
+
+.product-price {
+  font-size: 20px; /* Font size for price */
+  color: #d9534f; /* Color for price */
+  margin: 10px 0; /* Margin above and below */
+}
+
+.quantity-container label {
+  margin-right: 20px; /* Adjust the margin value as needed */
+}
+
+.quantity-container {
+  display: flex;
+  align-items: center;
+  margin: 10px 0; /* Adjust margin as needed */
+}
+
+.quantity-input-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.quantity-button {
+  background-color: #ffffff; /* Button color */
+  color: rgb(97, 95, 95); /* Button text color */
+  border: 1px solid #ddd;
+  border-radius: 0px; /* Rounded corners */
+  width: 40px; /* Set a fixed width */
+  height: 40px; /* Set a fixed height */
+  font-size: 20px; /* Font size */
+  cursor: pointer; /* Pointer cursor on hover */
+  transition: background-color 0.3s; /* Transition for hover effect */
+}
+
+.quantity-button:hover {
+  background-color: #4a12c8; /* Darker shade on hover */
+  color: white;
+}
+
+.quantity-input {
+  width: 60px; /* Set a fixed width */
+  height: 36px; /* Match the height of buttons */
+  text-align: center; /* Center text in input */
+  border: 1px solid #ddd; /* Border for visibility */
+  border-radius: 0px; /* Rounded corners */
+  margin: 0 0px; /* Add some margin between buttons and input */
+  font-size: 16px; /* Font size */
+  outline: none; /* Remove outline */
+}
+
+.stock-label {
+  margin-left: 10px; /* Space between the + button and the Stocks label */
+  font-size: 16px; /* Font size for the Stocks label */
+  color: #333; /* Text color for the Stocks label */
+  align-self: center; /* Align vertically with the buttons */
+}
+
+.button-container {
+  display: flex; /* Use flexbox to align buttons next to each other */
+  margin-top: 10px; /* Add some space above the buttons */
+}
+
+.btn-buy {
+  display: flex; /* Use flexbox for layout */
+  align-items: center; /* Center items vertically */
+  padding: 10px 20px; /* Add some padding */
+  background-color: #855dd4; /* Button color */
+  color: white; /* Text color */
+  border: none; /* No border */
+  border-radius: 5px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor on hover */
+  font-size: 16px; /* Font size for button */
+  transition: background-color 0.3s; /* Transition for hover effect */
+  margin-right: 10px; /* Add space to the right of the button */
+}
+
+.material-icons-sharp {
+  margin-right: 10px; /* Space between icon and text */
+}
+
+.btn-buy:hover {
+  background-color: #5b16e5; /* Darker green on hover */
+}
+
+.btn-checkout {
+  padding: 10px 20px; /* Padding for the Buy Now button */
+  background-color: #5b16e5; /* Button color */
+  color: white; /* Text color */
+  border: none; /* No border */
+  border-radius: 5px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor on hover */
+  font-size: 16px; /* Font size for button */
+  transition: background-color 0.3s; /* Transition for hover effect */
+}
+
+.btn-checkout:hover {
+  background-color: #855dd4; /* Darker blue on hover */
+}
+
+/* Spinner Controls Hidden*/
+/* Hide spinner controls in number input */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none; /* Chrome, Safari, Edge */
+  margin: 0; /* Remove default margin */
+}
+
+input[type="number"] {
+  -moz-appearance: textfield; /* Firefox */
+}
+
+.seller-details-container {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid #ddd; /* Light border for separation */
+  border-radius: 8px; /* Rounded corners */
+  background-color: #ffffff; /* Light background for contrast */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+  max-width: 800px;
+  margin: 20px auto;
+}
+
+.seller-details-container h3 {
+  margin: 0; /* Remove margin to align it better */
+  font-size: 20px; /* Adjusted font size */
+  text-align: left; /* Align text to the left */
+  font-weight: bold; /* Optional: make the font bold for emphasis */
+}
+
+.seller-details {
+  display: flex; /* Use flexbox for layout */
+  flex-direction: column; /* Stack items vertically */
+  margin-top: 10px; /* Space above the details */
+}
+
+.seller-name,
+.seller-contact,
+.seller-rating,
+.seller-description {
+  margin: 5px 0; /* Spacing between seller details */
+  font-size: 1.1em; /* Slightly larger font for readability */
+}
+
+/* Media Queries for Responsive Design */
+@media (max-width: 768px) {
+  .main-container {
+    padding: 15px; /* Reduce padding for smaller screens */
+  }
+
+  .product-details-container {
+    flex-direction: column; /* Stack elements vertically on small screens */
+    align-items: center; /* Center align items */
+  }
+
+  .product-image {
+    width: 100%; /* Make image responsive */
+    height: auto; /* Maintain aspect ratio */
+    margin-right: 0; /* Remove margin for mobile */
+    margin-bottom: 20px; /* Add margin below the image */
+  }
+
+  .product-info {
+    text-align: center; /* Center text on smaller screens */
+  }
+
+  .btn-buy,
+  .btn-checkout {
+    width: 100%; /* Make buttons full width */
+    margin-right: 0; /* Remove right margin */
+    margin-bottom: 10px; /* Add space between buttons */
+  }
+}
+
+.notification {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #f44336; /* Red background for error */
+  color: white; /* White text color */
+  padding: 15px;
+  border-radius: 5px;
+  z-index: 1000;
+  transition: opacity 0.5s ease;
+}
+
+@media (max-width: 480px) {
+  .product-name {
+    font-size: 20px; /* Adjust font size for product name */
+  }
+
+  .product-description {
+    font-size: 14px; /* Adjust font size for description */
+  }
+
+  .product-price {
+    font-size: 18px; /* Adjust font size for price */
+  }
+
+  .btn-buy,
+  .btn-checkout {
+    width: 100%; /* Make buttons full width */
+    margin-right: 0; /* Remove right margin */
+    margin-bottom: 10px; /* Add space between buttons */
+    margin-right: 10px;
+  }
+}

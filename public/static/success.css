@@ -1,0 +1,97 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: rgb(255, 255, 255);
+  background-image: url("images/violet.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.container {
+  text-align: center;
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.2
+  ); /* Increased opacity for better contrast */
+  padding: 40px;
+  border-radius: 15px; /* Slightly rounded corners */
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); /* Enhanced shadow for depth */
+  backdrop-filter: blur(15px); /* Increased blur effect for a modern touch */
+}
+
+h1 {
+  font-size: 32px;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 18px;
+  margin-bottom: 30px;
+  color: rgba(
+    255,
+    255,
+    255,
+    0.9
+  ); /* Slightly transparent white for a softer look */
+}
+
+a {
+  color: white;
+  text-decoration: none; /* Ensure no underline */
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #ffffff;
+  color: #000;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.button:hover {
+  background-color: #9a1fe0; /* On hover, changes background */
+  box-shadow: 0 0 20px rgba(144, 18, 148, 0.6);
+  transform: scale(1.05);
+}
+
+.button:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 28px;
+  }
+  p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 24px;
+  }
+  p {
+    font-size: 14px;
+  }
+}
